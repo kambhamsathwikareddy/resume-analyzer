@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analyzer</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f5f5f5;
+            text-align: center;
+            padding: 50px;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input, textarea {
+            width: 90%;
+            padding: 10px;
+            margin: 10px;
+        }
+        button {
+            background: #007BFF;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+        }
+        .result {
+            margin-top: 20px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>💼 Resume Analyzer</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="resume"><br>
+        <input type="text" name="job" placeholder="Enter job role"><br>
+        <button type="submit">Analyze</button>
+    </form>
+
+    {% if score %}
+    <div class="result">
+        <h3>📊 Match Score: {{score}}%</h3>
+
+        <p>✅ <b>Found Skills:</b><br>
+        {{found}}</p>
+
+        <p>❌ <b>Missing Skills:</b><br>
+        {{missing}}</p>
+
+        <p>💡 <b>Suggestions:</b><br>
+        Add missing skills to improve your resume.</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
